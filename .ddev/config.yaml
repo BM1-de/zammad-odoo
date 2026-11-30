@@ -1,0 +1,17 @@
+name: zammad-odoo
+type: generic
+
+# DDEV only orchestrates here: the web container stays empty, the Zammad and
+# Odoo services come from docker-compose.zammad.yaml and docker-compose.odoo.yaml.
+#
+# Zammad:  https://zammad-odoo.localhost (or .ddev.site)
+# Odoo:    https://zammad-odoo.localhost:8069
+# Mailpit: https://zammad-odoo.ddev.site:8126
+omit_containers: [db]
+
+web_environment: []
+
+# *.localhost always resolves to the local machine in the browser, no hosts
+# entry needed.
+additional_fqdns:
+  - zammad-odoo.localhost

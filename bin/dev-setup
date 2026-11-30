@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# One-time setup of the local test stack (after the first `ddev start`):
+#   - Zammad: skip the wizard, create an admin/agent and a customer
+#   - Odoo:   create the database with demo data and the apps the
+#             integration talks to, and an API key for Zammad
+#   - point the Zammad integration at the Odoo container
+#
+# Credentials of this throwaway stack land in tmp/dev-credentials (ignored by git).
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+PROJECT="${DDEV_PROJECT:-zammad-odoo}"
+RAILS="ddev-${PROJECT}-zammad-railsserver"
+ODOO="ddev-${PROJECT}-odoo"
+ODOO_DB_ARGS=(--db_host=odoo-postgresql --db_user=odoo --db_password=odoo --http-port=8079)
+
+mkdir -p tmp
+CREDENTIALS=tmp/dev-credentials
+[[ -f "$CREDENTIALS" ]] || printf 'ZAMMAD_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 12)" > "$CREDENTIALS"
+# shellcheck disable=SC1090
+source "$CREDENTIALS"
+
+if [[ -z "${ODOO_API_KEY:-}" ]]; then
+  echo "creating Odoo database (a few minutes)..."
+  docker exec "$ODOO" odoo -d odoo -i contacts,project,sale_management,account,hr_timesheet \
+    --with-demo --load-language=de_DE --stop-after-init "${ODOO_DB_ARGS[@]}" >/dev/null 2>&1
+fi
+
+if [[ -z "${ODOO_API_KEY:-}" ]]; then
+  ODOO_API_KEY=$(docker exec -i "$ODOO" odoo shell -d odoo "${ODOO_DB_ARGS[@]}" --no-http 2>/dev/null <<'PY' | sed -n 's/^KEY=//p'
+admin = env.ref('base.user_admin')
+admin.write({'lang': 'de_DE', 'login': 'admin@example.com', 'email': 'admin@example.com'})
+employee = env['hr.employee'].search([('user_id', '=', admin.id)], limit=1)
+if employee:
+    employee.work_email = 'admin@example.com'
+print('KEY=' + env['res.users.apikeys'].with_user(admin).sudo()._generate(None, 'Zammad dev', False))
+env.cr.commit()
+PY
+)
+  printf 'ODOO_API_KEY=%s\n' "$ODOO_API_KEY" >> "$CREDENTIALS"
+fi
+
+docker exec -u zammad -w /opt/zammad -e PW="$ZAMMAD_ADMIN_PASSWORD" -e KEY="$ODOO_API_KEY" "$RAILS" bundle exec rails r '
+  UserInfo.current_user_id = 1
+  Setting.set("fqdn", "zammad-odoo.localhost")
+  Setting.set("http_type", "https")
+  Setting.set("system_online_service", false) rescue nil
+  Setting.set("system_init_done", true)
+
+  admin = User.find_by(email: "admin@example.com") || User.create!(
+    login: "admin@example.com", email: "admin@example.com", firstname: "Ada", lastname: "Admin",
+    password: ENV["PW"], roles: Role.where(name: %w[Admin Agent]), active: true,
+  )
+  admin.update!(password: ENV["PW"])
+  Group.find_each { |group| admin.group_names_access_map = admin.group_names_access_map.merge(group.name => "full") }
+  admin.save!
+
+  # Matches a contact of the Odoo demo data by email.
+  User.find_by(email: "douglas.fletcher51@example.com") || User.create!(
+    login: "douglas.fletcher51@example.com", email: "douglas.fletcher51@example.com", firstname: "Douglas", lastname: "Fletcher",
+    roles: Role.where(name: "Customer"), active: true,
+  )
+
+  # Only once the package is installed (bin/dev-sync --install).
+  if Setting.find_by(name: "odoo_config")
+    Setting.set("odoo_config", (Setting.get("odoo_config") || {}).merge(
+      "endpoint" => "http://odoo:8069", "web_url" => "https://zammad-odoo.localhost:8069", "database" => "odoo", "api_key" => ENV["KEY"], "verify_ssl" => true,
+    ))
+    Setting.set("odoo_integration", true)
+  end
+  puts "zammad ready"
+'
+
+echo "Zammad: https://${PROJECT}.localhost  (admin@example.com, password in ${CREDENTIALS})"
+echo "Odoo:   https://${PROJECT}.localhost:8069  (admin@example.com / admin)"

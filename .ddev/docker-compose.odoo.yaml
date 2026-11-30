@@ -1,0 +1,56 @@
+# Odoo 19 Community test instance for the integration.
+#
+# Zammad talks to it inside the Docker network at http://odoo:8069.
+# The browser reaches it at https://zammad-odoo.ddev.site:8069.
+#
+# The companion Odoo module (odoo/zammad_tickets) is bind-mounted as an extra
+# addons path, so module changes only need an upgrade, not a rebuild.
+services:
+  odoo-postgresql:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  odoo:
+    image: odoo:19.0
+    restart: unless-stopped
+    container_name: ddev-${DDEV_SITENAME}-odoo
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    # The image's entrypoint appends --db_host/--db_user/--db_password from
+    # HOST/USER/PASSWORD, so the connection is configured there, not here.
+    command: ["odoo", "--db-filter=^odoo$$", "--proxy-mode"]
+    environment:
+      HOST: odoo-postgresql
+      USER: odoo
+      PASSWORD: odoo
+      VIRTUAL_HOST: $DDEV_HOSTNAME
+      HTTP_EXPOSE: "8068:8069"
+      HTTPS_EXPOSE: "8069:8069"
+    expose:
+      - "8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ../odoo:/mnt/extra-addons:ro
+    depends_on:
+      odoo-postgresql:
+        condition: service_healthy
+
+volumes:
+  odoo-db-data:
+  odoo-data:

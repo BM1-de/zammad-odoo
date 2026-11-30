@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Push the package sources into the running test stack.
+#
+#   bin/dev-sync              copy all package files, restart the app containers
+#   bin/dev-sync --install    build a .zpm, Package.install + migrations, then copy
+#   bin/dev-sync --assets     additionally recompile the frontend (CoffeeScript, Vue)
+#
+# Bind mounts are not used: Package.install renames existing files before
+# writing them, which fails on a bind-mounted file.
+
+set -euo pipefail
+export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+unset GEM_HOME GEM_PATH
+cd "$(dirname "$0")/.."
+
+PROJECT="${DDEV_PROJECT:-zammad-odoo}"
+RAILS="ddev-${PROJECT}-zammad-railsserver"
+CONTAINERS=("$RAILS" "ddev-${PROJECT}-zammad-scheduler" "ddev-${PROJECT}-zammad-websocket")
+
+# First Ruby on PATH that actually runs (a stale rvm install may not).
+RUBY=""
+for candidate in $(which -a ruby) /opt/homebrew/bin/ruby /usr/bin/ruby; do
+  if "$candidate" -e 'exit 0' >/dev/null 2>&1; then RUBY="$candidate"; break; fi
+done
+[[ -n "$RUBY" ]] || { echo "no working ruby found" >&2; exit 1; }
+
+FILES=()
+while IFS= read -r line; do FILES+=("$line"); done < <("$RUBY" -rjson -e 'JSON.parse(File.read("zammad_odoo.szpm"))["files"].each { |f| puts f["location"] }')
+
+copy_sources() {
+  # Every container carries its own /opt/zammad; Package.install only writes
+  # into the one it runs in.
+  for target in "${CONTAINERS[@]}"; do
+    for file in "${FILES[@]}"; do
+      docker exec -u zammad "$target" mkdir -p "/opt/zammad/$(dirname "$file")"
+      docker cp "$file" "${target}:/opt/zammad/${file}"
+      docker exec -u root "$target" chown zammad:zammad "/opt/zammad/${file}"
+    done
+  done
+}
+
+precompile() {
+  echo "compiling assets (several minutes)..."
+  docker exec -u zammad -w /opt/zammad -e CI=true "$RAILS" bash -c \
+    'pnpm install --frozen-lockfile >/dev/null && bundle exec rake assets:precompile >/dev/null'
+}
+
+case "${1:-}" in
+  --install)
+    version="0.0.0-dev.$(date +%s)"
+    "$RUBY" bin/build-zpm "$version" >/dev/null
+    docker cp "build/zammad_odoo-${version}.zpm" "${RAILS}:/tmp/pkg.zpm"
+    docker exec -u zammad -w /opt/zammad "$RAILS" \
+      bundle exec rails r 'UserInfo.current_user_id = 1; Package.install(file: "/tmp/pkg.zpm"); Package.migration_execute; Translation.sync_locale_from_po("de-de")'
+    copy_sources
+    [[ "${2:-}" == "--assets" ]] && precompile
+    ;;
+  --assets)
+    copy_sources
+    precompile
+    ;;
+  *)
+    copy_sources
+    ;;
+esac
+
+echo "restarting containers..."
+docker restart "${CONTAINERS[@]}" "ddev-${PROJECT}-zammad-nginx" >/dev/null
+echo "done"

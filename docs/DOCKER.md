@@ -2,7 +2,7 @@
 
 The official image ships precompiled assets and no node, so a package with
 frontend code cannot be built inside it. Derive an image with node (as in
-[`Dockerfile.example`](../Dockerfile.example)), install the package and compile:
+[`.ddev/Dockerfile.zammad`](../.ddev/Dockerfile.zammad)), install the package and compile:
 
 ```dockerfile
 FROM ghcr.io/zammad/zammad:7.3.0-0001
