@@ -3,7 +3,7 @@
 
 class Integration::OdooController < ApplicationController
   prepend_before_action :authenticate_and_authorize!
-  before_action :ensure_enabled, except: %i[verify save_config]
+  before_action :ensure_enabled, except: %i[verify save_config update_info]
 
   rescue_from OdooIntegration::Client::Error do |e|
     render json: { error: e.message, error_human: e.message }, status: :bad_gateway
@@ -11,6 +11,11 @@ class Integration::OdooController < ApplicationController
 
   CONFIG_KEYS = %w[endpoint web_url database api_key verify_ssl timesheet_sync timesheet_minutes_per_unit contact_sync contact_sync_orgs].freeze
   MASK        = ApplicationController::HandlesSensitiveParams::SENSITIVE_MASK
+
+  # GET /integration/odoo/update — newer release for the admin package page.
+  def update_info
+    render json: OdooIntegration::UpdateCheck.info
+  end
 
   # POST /integration/odoo/verify
   def verify

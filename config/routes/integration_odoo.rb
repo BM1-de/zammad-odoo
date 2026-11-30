@@ -7,6 +7,7 @@ Zammad::Application.routes.draw do
 
   match "#{base}/verify",                        to: 'integration/odoo#verify',           via: :post
   match "#{base}/config",                        to: 'integration/odoo#save_config',      via: :post
+  match "#{base}/update",                        to: 'integration/odoo#update_info',      via: :get
   match "#{base}/contact_sync",                  to: 'integration/odoo#contact_sync',     via: :post
   match "#{base}/search",                        to: 'integration/odoo#search',           via: :get
   match "#{base}/projects",                      to: 'integration/odoo#projects',         via: :get

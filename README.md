@@ -61,7 +61,7 @@ builds it there automatically – install it, run the post-install step,
 restart Zammad:
 
 ```bash
-zammad run rake zammad:package:install /path/to/zammad_odoo-0.1.1.zpm
+zammad run rake zammad:package:install /path/to/zammad_odoo-0.2.0.zpm
 zammad run rake zammad:package:post_install
 systemctl restart zammad
 ```
@@ -72,10 +72,27 @@ aborts without a terminal, prefix the commands with `CI=true`.
 
 The `.zpm` can also be uploaded in Zammad under *Admin → System → Packages*;
 the last two commands still have to run on the server. To build it from source
-instead: `ruby bin/build-zpm 0.1.1`.
+instead: `ruby bin/build-zpm 0.2.0`.
 
 **Docker:** packages with frontend code need an image that can compile assets,
 see [docs/DOCKER.md](docs/DOCKER.md).
+
+**Updates:** once a day the package asks GitHub for the latest release. If it
+is newer, *Admin → System → Packages* shows *Update to x.y.z* next to the
+installed version, linked to the release. To install it:
+
+```bash
+zammad run rake odoo_integration:update
+systemctl restart zammad
+```
+
+The task downloads the release, installs it and runs `post_install`; when the
+package is up to date it does nothing. To pick up a new release together with a
+Zammad update and compile the assets only once, install it first without the
+build – `zammad run rails r "OdooIntegration::UpdateCheck.install_latest"` – and
+let the Zammad update do the rest; an apt `DPkg::Pre-Install-Pkgs` hook can run
+that line whenever a `zammad_*.deb` is installed. To switch the daily check off:
+`zammad run rails r "Setting.set('odoo_integration_update_check', false)"`
 
 **Odoo modules:** each release also carries `zammad_odoo-odoo-modules-<version>.zip`
 with the modules from [`odoo/`](odoo/).
@@ -113,6 +130,8 @@ this agent may see.
   when someone in Odoo opens a ticket list.
 - The Odoo API key is stored in the Zammad setting `odoo_config` and masked in
   the admin interface; the Zammad token in an Odoo system parameter.
+- The daily update check sends a request without any data to
+  `api.github.com`; GitHub sees the server's IP address.
 
 ## License
 

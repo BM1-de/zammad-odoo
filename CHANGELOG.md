@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 – 2026-11-30
+
+- Update check: once a day the package looks for a newer release on GitHub;
+  the admin package page (System → Packages) then shows "Update to x.y.z" next
+  to the installed version, linked to the release. Can be switched off
+- `zammad run rake odoo_integration:update` installs the latest release from
+  GitHub and finalizes it; `OdooIntegration::UpdateCheck.install_latest`
+  installs it without the build, e.g. right before a Zammad update
+
 ## 0.1.1 – 2026-11-30
 
 - Works with an Odoo API user without administrator rights: available Odoo

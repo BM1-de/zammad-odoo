@@ -4,4 +4,5 @@
 class Controllers::Integration::OdooControllerPolicy < Controllers::ApplicationControllerPolicy
   permit! %i[show search add_reference remove_reference projects create_task timesheet tickets], to: 'ticket.agent'
   permit! %i[verify save_config contact_sync], to: 'admin.integration'
+  permit! :update_info, to: 'admin.package'
 end

@@ -1,7 +1,7 @@
 {
   "_comment": "The name must underscore() to the db/addon directory name (OdooIntegration → odoo_integration).",
   "name": "OdooIntegration",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "vendor": "BM1 Baumgärtner Marketing GmbH",
   "license": "AGPL-3.0-or-later",
   "url": "https://github.com/BM1-de/zammad-odoo",
@@ -22,6 +22,10 @@
     },
     {
       "location": "db/addon/odoo_integration/20261130150000_odoo_integration_reactivate_schedulers.rb",
+      "permission": 644
+    },
+    {
+      "location": "db/addon/odoo_integration/20261130170000_odoo_integration_update_check.rb",
       "permission": 644
     },
     {
@@ -134,6 +138,22 @@
     },
     {
       "location": "app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarOdoo/useOdooApi.ts",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/update_check.rb",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/lib/app_post/odoo_integration_update_hint.coffee",
+      "permission": 644
+    },
+    {
+      "location": "lib/tasks/odoo_integration/update.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/tasks/odoo_integration/update.rake",
       "permission": 644
     }
   ]

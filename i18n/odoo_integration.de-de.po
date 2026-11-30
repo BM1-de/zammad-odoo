@@ -189,6 +189,9 @@ msgstr "Dieser Link wird mit dem Ticket verknüpft:"
 msgid "Time accounting is switched off in Zammad, so no time is booked from Zammad to Odoo."
 msgstr "Die Zeiterfassung ist in Zammad ausgeschaltet, deshalb wird keine Zeit von Zammad nach Odoo gebucht."
 
+msgid "Release notes"
+msgstr "Versionshinweise"
+
 msgid "Timesheets"
 msgstr "Stundenzettel"
 
