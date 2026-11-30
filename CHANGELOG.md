@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.0 – unreleased
+## 0.1.1 – 2026-11-30
+
+- Works with an Odoo API user without administrator rights: available Odoo
+  apps are detected by asking the models themselves instead of `ir.model`
+- Hourly jobs no longer switch themselves off during installation; a
+  migration switches on jobs that 0.1.0 had switched off
+
+## 0.1.0 – 2026-11-30
 
 First version.
 

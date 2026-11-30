@@ -1,7 +1,7 @@
 {
   "_comment": "The name must underscore() to the db/addon directory name (OdooIntegration → odoo_integration).",
   "name": "OdooIntegration",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "vendor": "BM1 Baumgärtner Marketing GmbH",
   "license": "AGPL-3.0-or-later",
   "url": "https://github.com/BM1-de/zammad-odoo",
@@ -18,6 +18,10 @@
   "files": [
     {
       "location": "db/addon/odoo_integration/20261130120000_odoo_integration_setup.rb",
+      "permission": 644
+    },
+    {
+      "location": "db/addon/odoo_integration/20261130150000_odoo_integration_reactivate_schedulers.rb",
       "permission": 644
     },
     {

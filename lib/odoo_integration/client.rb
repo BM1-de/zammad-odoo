@@ -94,8 +94,14 @@ module OdooIntegration
       end
     end
 
+    # Asks the model itself: ir.model is only readable for administrators, and
+    # the API user needs no such rights. Missing app and missing access both
+    # mean "not available".
     def model_available?(model)
-      call('ir.model', 'search_count', domain: [['model', '=', model]]).to_i.positive?
+      call(model, 'search_count', domain: [['id', '=', 0]])
+      true
+    rescue Error
+      false
     end
 
     def record_url(model, id)

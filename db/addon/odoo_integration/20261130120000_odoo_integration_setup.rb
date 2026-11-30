@@ -102,6 +102,9 @@ class OdooIntegrationSetup < ActiveRecord::Migration[7.1]
       period: 1.hour,
       prio:   2,
       active: true,
+      # First run after an hour: until Zammad is restarted after the
+      # installation, the running scheduler does not know the new code.
+      last_run: Time.zone.now,
     )
     Scheduler.create_if_not_exists(
       name:   'Book pending accounted time in Odoo.',
@@ -109,6 +112,7 @@ class OdooIntegrationSetup < ActiveRecord::Migration[7.1]
       period: 1.hour,
       prio:   2,
       active: true,
+      last_run: Time.zone.now,
     )
   end
 end
