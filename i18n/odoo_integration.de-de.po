@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Language: de-de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Accounted time is booked on:"
+msgstr "Erfasste Zeit wird gebucht auf:"
+
+msgid "Agents see the Odoo contact of the customer, link projects, tasks, quotations and invoices to tickets, create Odoo tasks from tickets and see the hours booked in Odoo; time accounted in Zammad is booked as Odoo timesheet."
+msgstr "Agenten sehen den Odoo-Kontakt des Kunden, verknüpfen Projekte, Aufgaben, Angebote und Rechnungen mit Tickets, legen aus Tickets Odoo-Aufgaben an und sehen die in Odoo gebuchten Stunden; in Zammad erfasste Zeit wird als Odoo-Stundenzettel gebucht."
+
+msgid "Book time accounted in Zammad automatically as Odoo timesheet"
+msgstr "In Zammad erfasste Zeit automatisch als Odoo-Stundenzettel buchen"
+
+msgid "Booked on the linked task (or project), for the Odoo employee with the email address of the agent. Time accounted before anything is linked follows as soon as a task or project is linked. Time units are converted using the time accounting unit of Zammad; set minutes per unit here if you use a custom unit."
+msgstr "Gebucht wird auf die verknüpfte Aufgabe (oder das Projekt), für den Odoo-Mitarbeiter mit der E-Mail-Adresse des Agenten. Zeit, die erfasst wird, bevor etwas verknüpft ist, folgt, sobald eine Aufgabe oder ein Projekt verknüpft wird. Zeiteinheiten werden anhand der Zeiterfassungseinheit von Zammad umgerechnet; bei einer eigenen Einheit hier die Minuten pro Einheit eintragen."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Contact sync finished: %s users matched, %s updated, %s organizations created."
+msgstr "Kontaktabgleich fertig: %s Benutzer zugeordnet, %s aktualisiert, %s Organisationen angelegt."
+
+msgid "Contacts"
+msgstr "Kontakte"
+
+msgid "Create Odoo task"
+msgstr "Odoo-Aufgabe anlegen"
+
+msgid "Create missing organizations for Odoo customer companies"
+msgstr "Fehlende Organisationen für Odoo-Kundenfirmen anlegen"
+
+msgid "Create task"
+msgstr "Aufgabe anlegen"
+
+msgid "ERP for projects, tasks, quotations, invoices and timesheets."
+msgstr "ERP für Projekte, Aufgaben, Angebote, Rechnungen und Stundenzettel."
+
+msgid "Empty: the first message of the ticket is used."
+msgstr "Leer: Die erste Nachricht des Tickets wird übernommen."
+
+msgid "Hours in Odoo"
+msgstr "Stunden in Odoo"
+
+msgid "Invoice"
+msgstr "Rechnung"
+
+msgid "Link Odoo record"
+msgstr "Odoo-Datensatz verknüpfen"
+
+msgid "Link record"
+msgstr "Verknüpfen"
+
+msgid "Link selected"
+msgstr "Auswahl verknüpfen"
+
+msgid "Link this URL"
+msgstr "Diesen Link verknüpfen"
+
+msgid "Linked records"
+msgstr "Verknüpfte Datensätze"
+
+msgid "Minutes per unit"
+msgstr "Minuten pro Einheit"
+
+msgid "Most recently linked task"
+msgstr "Zuletzt verknüpfte Aufgabe"
+
+msgid "Names and email addresses are never changed, and no field is emptied."
+msgstr "Namen und E-Mail-Adressen werden nie geändert, und kein Feld wird geleert."
+
+msgid "No Odoo contact found for this customer."
+msgstr "Für diesen Kunden wurde kein Odoo-Kontakt gefunden."
+
+msgid "No Odoo employee with the email address of: %s. Their time is booked once the employee exists."
+msgstr "Kein Odoo-Mitarbeiter mit der E-Mail-Adresse von: %s. Die Zeit wird gebucht, sobald es den Mitarbeiter gibt."
+
+msgid "No Odoo task or project linked yet. Accounted time is booked as soon as one is linked."
+msgstr "Noch keine Odoo-Aufgabe und kein Projekt verknüpft. Die erfasste Zeit wird gebucht, sobald eines verknüpft ist."
+
+msgid "No linked Odoo records."
+msgstr "Keine verknüpften Odoo-Datensätze."
+
+msgid "No matching Odoo records."
+msgstr "Keine passenden Odoo-Datensätze."
+
+msgid "No matching projects."
+msgstr "Keine passenden Projekte."
+
+msgid "Odoo"
+msgstr "Odoo"
+
+msgid "Odoo URL"
+msgstr "Odoo-URL"
+
+msgid "Odoo contact"
+msgstr "Odoo-Kontakt"
+
+msgid "Only if agents open Odoo under a different address"
+msgstr "Nur nötig, wenn Agenten Odoo unter einer anderen Adresse öffnen"
+
+msgid "Only needed if the server hosts several databases"
+msgstr "Nur nötig, wenn der Server mehrere Datenbanken hat"
+
+msgid "Only projects of this customer"
+msgstr "Nur Projekte dieses Kunden"
+
+msgid "Only records of this customer"
+msgstr "Nur Datensätze dieses Kunden"
+
+msgid "Please choose a project."
+msgstr "Bitte wählen Sie ein Projekt."
+
+msgid "Please give an Odoo record or contact."
+msgstr "Bitte einen Odoo-Datensatz oder Kontakt angeben."
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Quotation / Order"
+msgstr "Angebot / Auftrag"
+
+msgid "Search by name or number, or paste a link from Odoo"
+msgstr "Nach Name oder Nummer suchen oder Link aus Odoo einfügen"
+
+msgid "Search projects"
+msgstr "Projekte suchen"
+
+msgid "Searching…"
+msgstr "Suche läuft …"
+
+msgid "Some accounted time is not in Odoo yet and will be booked in the next hourly run."
+msgstr "Ein Teil der erfassten Zeit ist noch nicht in Odoo und wird beim nächsten stündlichen Abgleich gebucht."
+
+msgid "Sync contacts now"
+msgstr "Kontakte jetzt abgleichen"
+
+msgid "Task"
+msgstr "Aufgabe"
+
+msgid "Task title"
+msgstr "Titel der Aufgabe"
+
+msgid "Task title (empty: ticket title)"
+msgstr "Titel der Aufgabe (leer: Tickettitel)"
+
+msgid "The API key belongs to an Odoo user (Preferences → Account Security → New API Key). Zammad acts with the rights of this user, so it needs access to contacts, projects, sales, invoicing and timesheets."
+msgstr "Der API-Schlüssel gehört zu einem Odoo-Benutzer (Einstellungen → Kontosicherheit → Neuer API-Schlüssel). Zammad arbeitet mit den Rechten dieses Benutzers, er braucht also Zugriff auf Kontakte, Projekte, Verkauf, Rechnungen und Stundenzettel."
+
+msgid "The Odoo integration is not enabled."
+msgstr "Die Odoo-Integration ist nicht aktiviert."
+
+msgid "The Odoo record could not be found."
+msgstr "Der Odoo-Datensatz wurde nicht gefunden."
+
+msgid "The Odoo record was linked."
+msgstr "Der Odoo-Datensatz wurde verknüpft."
+
+msgid "The Odoo task was created and linked."
+msgstr "Die Odoo-Aufgabe wurde angelegt und verknüpft."
+
+msgid "The record could not be linked."
+msgstr "Der Datensatz konnte nicht verknüpft werden."
+
+msgid "The request to Odoo failed."
+msgstr "Die Anfrage an Odoo ist fehlgeschlagen."
+
+msgid "The required field 'api_key' is missing from the config."
+msgstr "Das Pflichtfeld 'api_key' fehlt in der Konfiguration."
+
+msgid "The task could not be created."
+msgstr "Die Aufgabe konnte nicht angelegt werden."
+
+msgid "The ticket sidebar shows the hours booked in Odoo on the linked tasks and projects, also those entered directly in Odoo."
+msgstr "Die Ticket-Seitenleiste zeigt die in Odoo gebuchten Stunden der verknüpften Aufgaben und Projekte, auch die direkt in Odoo erfassten."
+
+msgid "This Odoo record type is not supported."
+msgstr "Dieser Odoo-Datensatztyp wird nicht unterstützt."
+
+msgid "This customer has no matching projects. Remove the checkmark to see all projects."
+msgstr "Dieser Kunde hat keine passenden Projekte. Entfernen Sie das Häkchen, um alle Projekte zu sehen."
+
+msgid "This link does not point to a supported Odoo record."
+msgstr "Dieser Link führt nicht zu einem unterstützten Odoo-Datensatz."
+
+msgid "This link will be linked to the ticket:"
+msgstr "Dieser Link wird mit dem Ticket verknüpft:"
+
+msgid "Time accounting is switched off in Zammad, so no time is booked from Zammad to Odoo."
+msgstr "Die Zeiterfassung ist in Zammad ausgeschaltet, deshalb wird keine Zeit von Zammad nach Odoo gebucht."
+
+msgid "Timesheets"
+msgstr "Stundenzettel"
+
+msgid "Update phone numbers and organizations of matching users from Odoo every hour"
+msgstr "Telefonnummern und Organisationen passender Benutzer stündlich aus Odoo übernehmen"
+
+msgid "in %s entries"
+msgstr "in %s Einträgen"

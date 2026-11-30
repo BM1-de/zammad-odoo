@@ -1,0 +1,35 @@
+<hr>
+<% if @url: %>
+  <input type="hidden" name="url" value="<%= @url %>">
+  <p><%- @T('This link will be linked to the ticket:') %></p>
+  <p><a href="<%= @url %>" target="_blank" rel="noopener noreferrer"><%= @url %></a></p>
+<% else if !@records or @records.length is 0: %>
+  <p class="text-muted"><%- @T('No matching Odoo records.') %></p>
+<% else: %>
+  <table class="table">
+    <tbody>
+    <% for record in @records: %>
+      <% key = "#{record.model}:#{record.id}" %>
+      <tr>
+        <td style="width: 30px" class="noTruncate">
+          <% if _.contains(@linked, key): %>
+            <%- @Icon('checkmark') %>
+          <% else: %>
+            <label class="checkbox-replacement">
+              <input type="checkbox" name="record" value="<%= key %>">
+              <%- @Icon('checkbox', 'icon-unchecked') %>
+              <%- @Icon('checkbox-checked', 'icon-checked') %>
+            </label>
+          <% end %>
+        </td>
+        <td>
+          <a href="<%= record.url %>" target="_blank" rel="noopener noreferrer"><%= record.title %></a>
+          <div class="text-muted">
+            <%= (attribute.value for attribute in record.attributes.slice(0, 3)).join(' · ') %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+<% end %>

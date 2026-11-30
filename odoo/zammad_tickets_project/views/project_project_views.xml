@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Baumgärtner Marketing GmbH
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="project_project_form_zammad" model="ir.ui.view">
+        <field name="name">project.project.form.zammad</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    class="oe_stat_button"
+                    type="object"
+                    name="action_view_zammad_tickets"
+                    icon="fa-life-ring"
+                    invisible="not id"
+                >
+                    <field string="Tickets" name="zammad_ticket_count" widget="statinfo" />
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

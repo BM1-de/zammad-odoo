@@ -1,0 +1,73 @@
+<form>
+  <h2><%- @T('Connection') %></h2>
+  <div class="settings-entry">
+    <table class="settings-list" style="width: 100%;">
+      <thead>
+        <tr>
+          <th style="width: 180px"><%- @T('Name') %>
+          <th><%- @T('Value') %>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="settings-list-row-control"><%- @T('Odoo URL') %> *
+          <td class="settings-list-control-cell"><input type="url" class="form-control form-control--small" value="<%= @config.endpoint %>" placeholder="https://odoo.example.com" name="endpoint" required>
+        <tr>
+          <td class="settings-list-row-control"><%- @T('Database') %>
+          <td class="settings-list-control-cell"><input type="text" class="form-control form-control--small" value="<%= @config.database %>" name="database" placeholder="<%- @Ti('Only needed if the server hosts several databases') %>">
+        <tr>
+          <td class="settings-list-row-control"><%- @T('API key') %> *
+          <td class="settings-list-control-cell"><input type="password" class="form-control form-control--small" value="<%= @config.api_key %>" name="api_key" autocomplete="new-password">
+        <tr>
+          <td class="settings-list-row-control"><%- @T('Link URL') %>
+          <td class="settings-list-control-cell"><input type="url" class="form-control form-control--small" value="<%= @config.web_url %>" name="web_url" placeholder="<%- @Ti('Only if agents open Odoo under a different address') %>">
+        <tr>
+          <td class="settings-list-row-control"><%- @T('SSL verification') %>
+          <td class="settings-list-control-cell">
+            <label class="inline-label checkbox-replacement">
+              <input type="checkbox" name="verify_ssl" value="true" <%= 'checked' if @config.verify_ssl isnt false %>>
+              <%- @Icon('checkbox', 'icon-unchecked') %>
+              <%- @Icon('checkbox-checked', 'icon-checked') %>
+              <span class="label-text"><%- @T('yes') %></span>
+            </label>
+      </tbody>
+    </table>
+    <p class="help-text"><%- @T('The API key belongs to an Odoo user (Preferences → Account Security → New API Key). Zammad acts with the rights of this user, so it needs access to contacts, projects, sales, invoicing and timesheets.') %></p>
+  </div>
+
+  <h2><%- @T('Timesheets') %></h2>
+  <div class="settings-entry">
+    <p class="help-text"><%- @T('The ticket sidebar shows the hours booked in Odoo on the linked tasks and projects, also those entered directly in Odoo.') %></p>
+    <% if !@timeAccounting: %>
+      <div class="alert alert--info" role="alert"><%- @T('Time accounting is switched off in Zammad, so no time is booked from Zammad to Odoo.') %></div>
+    <% end %>
+    <label class="inline-label checkbox-replacement">
+      <input type="checkbox" name="timesheet_sync" value="true" <%= 'checked' if @config.timesheet_sync isnt false %>>
+      <%- @Icon('checkbox', 'icon-unchecked') %>
+      <%- @Icon('checkbox-checked', 'icon-checked') %>
+      <span class="label-text"><%- @T('Book time accounted in Zammad automatically as Odoo timesheet') %></span>
+    </label>
+    <p class="help-text"><%- @T('Booked on the linked task (or project), for the Odoo employee with the email address of the agent. Time accounted before anything is linked follows as soon as a task or project is linked. Time units are converted using the time accounting unit of Zammad; set minutes per unit here if you use a custom unit.') %></p>
+    <input type="number" step="any" min="0" class="form-control form-control--small" style="max-width: 200px" value="<%= @config.timesheet_minutes_per_unit %>" name="timesheet_minutes_per_unit" placeholder="<%- @Ti('Minutes per unit') %>">
+  </div>
+
+  <h2><%- @T('Contacts') %></h2>
+  <div class="settings-entry">
+    <label class="inline-label checkbox-replacement">
+      <input type="checkbox" name="contact_sync" value="true" <%= 'checked' if @config.contact_sync %>>
+      <%- @Icon('checkbox', 'icon-unchecked') %>
+      <%- @Icon('checkbox-checked', 'icon-checked') %>
+      <span class="label-text"><%- @T('Update phone numbers and organizations of matching users from Odoo every hour') %></span>
+    </label>
+    <br>
+    <label class="inline-label checkbox-replacement">
+      <input type="checkbox" name="contact_sync_orgs" value="true" <%= 'checked' if @config.contact_sync_orgs %>>
+      <%- @Icon('checkbox', 'icon-unchecked') %>
+      <%- @Icon('checkbox-checked', 'icon-checked') %>
+      <span class="label-text"><%- @T('Create missing organizations for Odoo customer companies') %></span>
+    </label>
+    <p class="help-text"><%- @T('Names and email addresses are never changed, and no field is emptied.') %></p>
+    <button type="button" class="btn btn--small js-contactSync"><%- @T('Sync contacts now') %></button>
+  </div>
+
+  <button type="submit" class="btn btn--primary js-submit"><%- @T('Save') %></button>
+</form>

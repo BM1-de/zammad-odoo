@@ -1,0 +1,96 @@
+<% if @contact or @company: %>
+  <div class="sidebar-block">
+    <label><%- @T('Odoo contact') %></label>
+    <% if @contact: %>
+      <div><a href="<%= @contact.url %>" target="_blank" rel="noopener noreferrer"><%= @contact.name %></a></div>
+      <% if @contact.function: %><div class="text-muted"><%= @contact.function %></div><% end %>
+      <% if @contact.phone: %><div><%= @contact.phone %></div><% end %>
+      <% if @contact.mobile: %><div><%= @contact.mobile %></div><% end %>
+    <% end %>
+    <% if @company and (!@contact or @company.id isnt @contact.id): %>
+      <div><a href="<%= @company.url %>" target="_blank" rel="noopener noreferrer"><%= @company.name %></a></div>
+      <% if @company.city: %><div class="text-muted"><%= @company.city %></div><% end %>
+    <% end %>
+  </div>
+<% else: %>
+  <div class="sidebar-block text-muted"><%- @T('No Odoo contact found for this customer.') %></div>
+<% end %>
+
+<% for group in @groups: %>
+  <div class="sidebar-block">
+    <label><%- @T(group.label) %></label>
+  </div>
+  <% for record in group.records: %>
+    <div class="sidebar-block">
+      <div class="horizontal">
+        <a class="flex" href="<%= record.url %>" target="_blank" rel="noopener noreferrer"><%= record.title %></a>
+        <% if @editable: %>
+          <div class="list-item-delete js-remove" data-model="<%= record.model %>" data-id="<%= record.id %>" title="<%- @Ti('Remove link') %>">
+            <%- @Icon('diagonal-cross') %>
+          </div>
+        <% end %>
+      </div>
+      <% for attribute in record.attributes: %>
+        <% if !(attribute.name is 'partner_id' and @contact): %>
+          <div><span class="text-muted"><%= attribute.label %>:</span> <%= attribute.value %></div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<% if @empty: %>
+  <div class="sidebar-block">
+    <%- @T('No linked Odoo records.') %>
+    <% if @editable: %><a href="#" class="js-link"><%- @T('Link Odoo record') %></a><% end %>
+  </div>
+<% end %>
+
+<% if @odooHours or (@timesheet and @timesheet.enabled and @targetRecord): %>
+  <div class="sidebar-block">
+    <label><%- @T('Hours in Odoo') %></label>
+    <% if @odooHours: %>
+      <div><strong><%= @odooHours.total %></strong> <span class="text-muted"><%- @T('in %s entries', @odooHours.count) %></span></div>
+    <% end %>
+  </div>
+  <% if @odooHours: %>
+    <% for line in @odooHours.lines: %>
+      <div class="sidebar-block">
+        <div class="horizontal">
+          <span class="flex"><%= line.date %><% if line.employee: %> · <%= line.employee %><% end %></span>
+          <strong><%= line.hours %></strong>
+        </div>
+        <% if line.description: %><div class="text-muted"><%= line.description %></div><% end %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if @timesheet and @timesheet.enabled and (@targetRecord or @timesheet.problems.length): %>
+  <div class="sidebar-block">
+    <% if @targetRecord: %>
+      <div class="text-muted"><%- @T('Accounted time is booked on:') %></div>
+      <% if @tasks.length > 1 and @editable: %>
+        <select class="form-control form-control--small js-timesheetTask">
+          <option value=""><%- @T('Most recently linked task') %>: <%= @tasks[@tasks.length - 1].title %></option>
+          <% for task in @tasks: %>
+            <option value="<%= task.id %>" <%= 'selected' if parseInt(@timesheet.chosen_task_id) is task.id %>><%= task.title %></option>
+          <% end %>
+        </select>
+      <% else: %>
+        <div><%= @targetRecord.title %></div>
+      <% end %>
+    <% end %>
+    <% for problem in @timesheet.problems: %>
+      <div class="alert alert--warning" role="alert">
+        <% if problem.reason is 'no_target': %>
+          <%- @T('No Odoo task or project linked yet. Accounted time is booked as soon as one is linked.') %>
+        <% else if problem.reason is 'no_employee': %>
+          <%- @T('No Odoo employee with the email address of: %s. Their time is booked once the employee exists.', problem.agents.join(', ')) %>
+        <% else: %>
+          <%- @T('Some accounted time is not in Odoo yet and will be booked in the next hourly run.') %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,24 @@
+<div class="js-search">
+  <div class="horizontal">
+    <div class="form-group" style="flex: 0 0 200px; margin-right: 10px">
+      <div class="controls controls--select">
+        <select name="model" class="form-control js-model">
+          <% for model in @models: %>
+            <option value="<%= model.model %>"><%- @T(model.label) %></option>
+          <% end %>
+        </select>
+        <%- @Icon('arrow-down', 'dropdown-arrow') %>
+      </div>
+    </div>
+    <div class="form-group flex">
+      <input type="text" name="query" value="" autocomplete="off" class="form-control js-query" placeholder="<%- @Ti('Search by name or number, or paste a link from Odoo') %>">
+    </div>
+  </div>
+  <label class="inline-label checkbox-replacement">
+    <input type="checkbox" name="customer_only" value="true" class="js-customerOnly" checked>
+    <%- @Icon('checkbox', 'icon-unchecked') %>
+    <%- @Icon('checkbox-checked', 'icon-checked') %>
+    <span class="label-text"><%- @T('Only records of this customer') %></span>
+  </label>
+</div>
+<div class="js-result"></div>

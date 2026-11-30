@@ -1,0 +1,53 @@
+# Builds the installable .zpm and a zip of the Odoo modules when a version tag
+# is pushed and attaches both to the release.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derive version from tag
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      # A tag that disagrees with the package's own version would ship an
+      # artefact whose name and contents contradict each other.
+      - name: Check the tag against zammad_odoo.szpm
+        run: |
+          declared=$(python3 -c 'import json; print(json.load(open("zammad_odoo.szpm"))["version"])')
+          if [ "$declared" != "${{ steps.version.outputs.value }}" ]; then
+            echo "Tag says ${{ steps.version.outputs.value }}, the package says $declared."
+            exit 1
+          fi
+
+      - name: Build the package
+        run: ruby bin/build-zpm "${{ steps.version.outputs.value }}"
+
+      - name: Pack the Odoo modules
+        run: |
+          cd odoo
+          zip -qr "../build/zammad_odoo-odoo-modules-${{ steps.version.outputs.value }}.zip" zammad_tickets* -x '*/__pycache__/*'
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="build/zammad_odoo-${{ steps.version.outputs.value }}.zpm"
+          modules="build/zammad_odoo-odoo-modules-${{ steps.version.outputs.value }}.zip"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$file" "$modules" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$file" "$modules" \
+              --title "${{ steps.version.outputs.value }}" \
+              --generate-notes
+          fi

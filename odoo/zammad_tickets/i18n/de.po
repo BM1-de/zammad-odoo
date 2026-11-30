@@ -1,0 +1,200 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* zammad_tickets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261015\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:35+0000\n"
+"PO-Revision-Date: 2026-11-30 12:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,help:zammad_tickets.field_res_config_settings__zammad_token
+msgid ""
+"Access token of a Zammad agent (Profile → Token Access, permission "
+"ticket.agent). Odoo shows the tickets this agent may see."
+msgstr "Zugriffstoken eines Zammad-Agenten (Profil → Token-Zugriff, Berechtigung ticket.agent). Odoo zeigt die Tickets, die dieser Agent sehen darf."
+
+#. module: zammad_tickets
+#: model:ir.model.fields,help:zammad_tickets.field_res_config_settings__zammad_url
+msgid "Address of the Zammad helpdesk, e.g. https://support.example.com"
+msgstr "Adresse des Zammad-Helpdesks, z. B. https://support.example.com"
+
+#. module: zammad_tickets
+#: model:ir.model,name:zammad_tickets.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurationseinstellungen"
+
+#. module: zammad_tickets
+#: model:ir.model,name:zammad_tickets.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__created_at
+msgid "Created"
+msgstr "Erstellt"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__customer
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_partner__display_name
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__display_name
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket_mixin__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_config_settings__id
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_partner__id
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__id
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket_mixin__id
+msgid "ID"
+msgstr "ID"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__url
+msgid "Link"
+msgstr "Link"
+
+#. module: zammad_tickets
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.res_config_settings_view_form
+msgid "Needs the Odoo integration package in Zammad."
+msgstr "Setzt das Odoo-Integrationspaket in Zammad voraus."
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__number
+msgid "Number"
+msgstr "Nummer"
+
+#. module: zammad_tickets
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.zammad_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.zammad_ticket_view_list
+msgid "Open in Zammad"
+msgstr "In Zammad öffnen"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__owner
+msgid "Owner"
+msgstr "Besitzer"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__priority
+msgid "Priority"
+msgstr "Priorität"
+
+#. module: zammad_tickets
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.res_config_settings_view_form
+msgid "Show the Zammad tickets of contacts and records"
+msgstr "Zammad-Tickets an Kontakten und Datensätzen anzeigen"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__state
+msgid "State"
+msgstr "Status"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_partner__zammad_ticket_count
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_users__zammad_ticket_count
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket_mixin__zammad_ticket_count
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.view_partner_form
+msgid "Tickets"
+msgstr "Tickets"
+
+#. module: zammad_tickets
+#. odoo-python
+#: code:addons/zammad_tickets/models/zammad_ticket_mixin.py:0
+msgid "Tickets of %(name)s"
+msgstr "Tickets von %(name)s"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__title
+msgid "Title"
+msgstr "Titel"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__updated_at
+msgid "Updated"
+msgstr "Aktualisiert"
+
+#. module: zammad_tickets
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.res_config_settings_view_form
+msgid "Zammad"
+msgstr "Zammad"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_config_settings__zammad_token
+msgid "Zammad API Token"
+msgstr "Zammad-API-Token"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_zammad_ticket__zammad_id
+msgid "Zammad ID"
+msgstr "Zammad-ID"
+
+#. module: zammad_tickets
+#: model:ir.model,name:zammad_tickets.model_zammad_ticket
+msgid "Zammad Ticket"
+msgstr "Zammad-Ticket"
+
+#. module: zammad_tickets
+#: model:ir.model,name:zammad_tickets.model_zammad_ticket_mixin
+msgid "Zammad Tickets of a Record"
+msgstr "Zammad-Tickets eines Datensatzes"
+
+#. module: zammad_tickets
+#: model:ir.model.fields,field_description:zammad_tickets.field_res_config_settings__zammad_url
+msgid "Zammad URL"
+msgstr "Zammad-URL"
+
+#. module: zammad_tickets
+#. odoo-python
+#: code:addons/zammad_tickets/models/zammad_ticket.py:0
+msgid "Zammad could not be reached: %(error)s"
+msgstr "Zammad ist nicht erreichbar: %(error)s"
+
+#. module: zammad_tickets
+#. odoo-python
+#: code:addons/zammad_tickets/models/zammad_ticket.py:0
+msgid ""
+"Zammad is not configured yet: enter its URL and an API token in Settings → "
+"General Settings → Integrations."
+msgstr "Zammad ist noch nicht eingerichtet: URL und API-Token unter Einstellungen → Allgemeine Einstellungen → Integrationen eintragen."
+
+#. module: zammad_tickets
+#: model_terms:ir.ui.view,arch_db:zammad_tickets.res_config_settings_view_form
+msgid "https://support.example.com"
+msgstr "https://support.example.com"

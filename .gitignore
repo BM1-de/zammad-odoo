@@ -1,0 +1,4 @@
+*.zpm
+/build/
+__pycache__/
+*.pyc

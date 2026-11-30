@@ -1,0 +1,136 @@
+{
+  "_comment": "The name must underscore() to the db/addon directory name (OdooIntegration → odoo_integration).",
+  "name": "OdooIntegration",
+  "version": "0.1.0",
+  "vendor": "BM1 Baumgärtner Marketing GmbH",
+  "license": "AGPL-3.0-or-later",
+  "url": "https://github.com/BM1-de/zammad-odoo",
+  "description": [
+    {
+      "language": "en",
+      "text": "Connects Zammad with Odoo: Odoo contact in the ticket, linked projects, tasks, quotations and invoices, tasks from tickets, time accounting as Odoo timesheets."
+    },
+    {
+      "language": "de",
+      "text": "Verbindet Zammad mit Odoo: Odoo-Kontakt im Ticket, verknüpfte Projekte, Aufgaben, Angebote und Rechnungen, Aufgaben aus Tickets, Zeiterfassung als Odoo-Stundenzettel."
+    }
+  ],
+  "files": [
+    {
+      "location": "db/addon/odoo_integration/20261130120000_odoo_integration_setup.rb",
+      "permission": 644
+    },
+    {
+      "location": "app/models/odoo_reference.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/client.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/records.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/contacts.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/tasks.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/timesheet.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/time_accounting_hook.rb",
+      "permission": 644
+    },
+    {
+      "location": "lib/odoo_integration/contact_sync.rb",
+      "permission": 644
+    },
+    {
+      "location": "config/initializers/odoo_integration.rb",
+      "permission": 644
+    },
+    {
+      "location": "config/routes/integration_odoo.rb",
+      "permission": 644
+    },
+    {
+      "location": "app/controllers/integration/odoo_controller.rb",
+      "permission": 644
+    },
+    {
+      "location": "app/policies/controllers/integration/odoo_controller_policy.rb",
+      "permission": 644
+    },
+    {
+      "location": "app/jobs/odoo_timesheet_sync_job.rb",
+      "permission": 644
+    },
+    {
+      "location": "i18n/odoo_integration.de-de.po",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/controllers/_integration/odoo.coffee",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/views/integration/odoo.jst.eco",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/controllers/ticket_zoom/sidebar_odoo.coffee",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/views/ticket_zoom/sidebar_odoo.jst.eco",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/controllers/odoo_record_selector.coffee",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/views/integration/odoo_record_selector.jst.eco",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/views/integration/odoo_record_result.jst.eco",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/controllers/odoo_task_create.coffee",
+      "permission": 644
+    },
+    {
+      "location": "app/assets/javascripts/app/views/integration/odoo_task_create.jst.eco",
+      "permission": 644
+    },
+    {
+      "location": "app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/odoo.ts",
+      "permission": 644
+    },
+    {
+      "location": "app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarOdoo/TicketSidebarOdoo.vue",
+      "permission": 644
+    },
+    {
+      "location": "app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarOdoo/TicketSidebarOdooContent.vue",
+      "permission": 644
+    },
+    {
+      "location": "app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarOdoo/useOdooApi.ts",
+      "permission": 644
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<div class="js-taskForm">
+  <div class="form-group">
+    <div class="formGroup-label"><label for="odoo-task-project-query"><%- @T('Project') %> *</label></div>
+    <div class="controls">
+      <input id="odoo-task-project-query" type="text" value="" autocomplete="off" class="form-control js-projectQuery" placeholder="<%- @Ti('Search projects') %>">
+    </div>
+    <label class="inline-label checkbox-replacement">
+      <input type="checkbox" value="true" class="js-customerOnly" checked>
+      <%- @Icon('checkbox', 'icon-unchecked') %>
+      <%- @Icon('checkbox-checked', 'icon-checked') %>
+      <span class="label-text"><%- @T('Only projects of this customer') %></span>
+    </label>
+    <div class="controls controls--select">
+      <select name="project_id" class="form-control js-projectSelect" aria-label="<%- @Ti('Project') %>"></select>
+      <%- @Icon('arrow-down', 'dropdown-arrow') %>
+    </div>
+    <p class="help-text js-projectHint"></p>
+  </div>
+  <div class="form-group">
+    <div class="formGroup-label"><label for="odoo-task-name"><%- @T('Task title') %></label></div>
+    <div class="controls">
+      <input id="odoo-task-name" type="text" name="name" value="<%= @title %>" class="form-control">
+    </div>
+  </div>
+  <div class="form-group">
+    <div class="formGroup-label"><label for="odoo-task-description"><%- @T('Description') %></label></div>
+    <div class="controls">
+      <textarea id="odoo-task-description" name="description" rows="5" class="form-control" placeholder="<%- @Ti('Empty: the first message of the ticket is used.') %>"></textarea>
+    </div>
+  </div>
+</div>
