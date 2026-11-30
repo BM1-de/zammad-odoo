@@ -1,7 +1,7 @@
 {
   "_comment": "The name must underscore() to the db/addon directory name (OdooIntegration → odoo_integration).",
   "name": "OdooIntegration",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "vendor": "BM1 Baumgärtner Marketing GmbH",
   "license": "AGPL-3.0-or-later",
   "url": "https://github.com/BM1-de/zammad-odoo",

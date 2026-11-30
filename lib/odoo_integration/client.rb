@@ -104,8 +104,10 @@ module OdooIntegration
       false
     end
 
+    # Odoo forwards /web# to the record. Links into /odoo/… can fail to open a
+    # new tab from another site, because Odoo claims that path as its web app.
     def record_url(model, id)
-      "#{@web_url}/odoo/#{model}/#{id}"
+      "#{@web_url}/web#model=#{model}&id=#{id}&view_type=form"
     end
 
     def web_url

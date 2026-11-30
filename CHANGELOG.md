@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 – 2026-11-30
+
+- Links to Odoo records use `/web#model=…&id=…`, which Odoo forwards to the
+  record: links into `/odoo/…` did not open a new tab in Chrome when clicked
+  from Zammad
+
 ## 0.2.0 – 2026-11-30
 
 - Update check: once a day the package looks for a newer release on GitHub;

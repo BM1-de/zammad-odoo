@@ -61,7 +61,7 @@ builds it there automatically – install it, run the post-install step,
 restart Zammad:
 
 ```bash
-zammad run rake zammad:package:install /path/to/zammad_odoo-0.2.0.zpm
+zammad run rake zammad:package:install /path/to/zammad_odoo-0.2.1.zpm
 zammad run rake zammad:package:post_install
 systemctl restart zammad
 ```
@@ -72,7 +72,7 @@ aborts without a terminal, prefix the commands with `CI=true`.
 
 The `.zpm` can also be uploaded in Zammad under *Admin → System → Packages*;
 the last two commands still have to run on the server. To build it from source
-instead: `ruby bin/build-zpm 0.2.0`.
+instead: `ruby bin/build-zpm 0.2.1`.
 
 **Docker:** packages with frontend code need an image that can compile assets,
 see [docs/DOCKER.md](docs/DOCKER.md).
