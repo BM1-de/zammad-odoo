@@ -13,9 +13,10 @@ Connects the [Zammad](https://zammad.org) helpdesk with [Odoo](https://www.odoo.
   labelled in the agent's language
 - **create an Odoo task** from the ticket: title, link back to the ticket and
   the first customer message, customer and agent filled in, linked right away
-- **hours in Odoo**: the hours booked on the linked tasks (and directly on
-  linked projects) – also those entered in Odoo itself, e.g. by people who do
-  not use Zammad's time accounting
+- **hours in Odoo**: the hours booked on a linked project, all its tasks
+  included – or, once a task of it is linked, only on the linked tasks; also
+  those entered in Odoo itself, e.g. by people who do not use Zammad's time
+  accounting
 - **timesheets from Zammad**: if Zammad's time accounting is on, every
   accounted time is booked automatically as Odoo timesheet line – on the task
   chosen in the sidebar, otherwise the most recently linked task, otherwise
@@ -61,7 +62,7 @@ builds it there automatically – install it, run the post-install step,
 restart Zammad:
 
 ```bash
-zammad run rake zammad:package:install /path/to/zammad_odoo-0.2.1.zpm
+zammad run rake zammad:package:install /path/to/zammad_odoo-0.2.2.zpm
 zammad run rake zammad:package:post_install
 systemctl restart zammad
 ```
@@ -72,7 +73,7 @@ aborts without a terminal, prefix the commands with `CI=true`.
 
 The `.zpm` can also be uploaded in Zammad under *Admin → System → Packages*;
 the last two commands still have to run on the server. To build it from source
-instead: `ruby bin/build-zpm 0.2.1`.
+instead: `ruby bin/build-zpm 0.2.2`.
 
 **Docker:** packages with frontend code need an image that can compile assets,
 see [docs/DOCKER.md](docs/DOCKER.md).

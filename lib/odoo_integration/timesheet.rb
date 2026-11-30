@@ -163,15 +163,17 @@ module OdooIntegration
       return nil if tasks.empty? && projects.empty?
       return nil if !timesheets_available?
 
-      on_tasks    = ['task_id', 'in', tasks]
-      on_projects = ['&', ['project_id', 'in', projects], ['task_id', '=', false]]
-      domain = if tasks.any? && projects.any?
-                 ['|', on_tasks, *on_projects]
-               elsif tasks.any?
-                 [on_tasks]
-               else
-                 on_projects
-               end
+      # A linked project counts with all its tasks, unless one of its tasks is
+      # linked as well: then only the linked tasks count.
+      if tasks.any? && projects.any?
+        narrowed = client.read('project.task', tasks, fields: %w[project_id]).filter_map { |task| task['project_id'].is_a?(Array) ? task['project_id'][0] : nil }
+        projects -= narrowed
+      end
+
+      conditions = []
+      conditions << ['task_id', 'in', tasks] if tasks.any?
+      conditions << ['project_id', 'in', projects] if projects.any?
+      domain = (['|'] * (conditions.size - 1)) + conditions
 
       context = lang ? { lang: lang } : {}
       all     = client.search_read('account.analytic.line', domain: domain, fields: %w[unit_amount], context: context)

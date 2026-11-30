@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 – 2026-11-30
+
+- Hours in Odoo: a linked project counts with all its tasks; only when a task
+  of that project is linked as well, just the linked tasks count. Before, only
+  hours booked directly on the project without a task were counted
+
 ## 0.2.1 – 2026-11-30
 
 - Links to Odoo records use `/web#model=…&id=…`, which Odoo forwards to the
